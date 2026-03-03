@@ -1,0 +1,448 @@
+
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>გილოცავთ დედის დღეს!</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:sans-serif;
+background:url("arka.jpg");
+background-size: cover;
+background-repeat: no-repeat;
+}
+
+.heart, .flower, .popupWord{
+position:fixed;
+transform:translate(-50%,-50%);
+pointer-events:none;
+animation:fade 0.9s forwards;
+font-size:30px;
+}
+
+@keyframes fade{
+0%{opacity:1; transform:translate(-50%,-50%) scale(1);}
+100%{opacity:0; transform:translate(-50%,-120%) scale(1.5);}
+}
+
+
+#letter{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:220px;
+height:150px;
+background:url("mektub.png");
+background-size: cover;
+background-repeat: no-repeat;
+background-size: cover;
+background-repeat: no-repeat;
+
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+box-shadow:0 0 20px rgba(0,0,0,0.2);
+z-index:10;
+}
+
+#letter:after{
+content:"გახსენით წერილი";
+font-weight:bold;
+}
+
+
+#diplomas{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+display:none;
+flex-wrap:wrap;
+width:90%;
+max-width:500px;
+gap:10px;
+justify-content:center;
+z-index:20;
+}
+
+.card{
+width:140px;
+height:160px;
+background:white;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+overflow:hidden;
+display:flex;
+flex-direction:column;
+}
+
+.card img{
+width:100%;
+height:100px;
+object-fit:cover;
+}
+
+.card .text{
+padding:5px;
+font-size:12px;
+text-align:center;
+}
+
+#closeBtn{
+position:absolute;
+bottom:-30px;
+left:50%;
+transform:translateX(-50%);
+padding:10px 20px;
+background:black;
+color:white;
+border:none;
+border-radius:20px;
+cursor:pointer;
+}
+
+</style>
+</head>
+<body>
+
+<div id="letter"></div>
+
+<div id="diplomas">
+<div class="card"><img><div class="text"></div></div>
+<div class="card"><img><div class="text"></div></div>
+<div class="card"><img><div class="text"></div></div>
+<div class="card"><img><div class="text"></div></div>
+<div class="card"><img><div class="text"></div></div>
+<div class="card"><img><div class="text"></div></div>
+
+<button id="closeBtn">დახურვა</button>
+</div>
+
+<script>
+document.addEventListener("click", e=>{
+ if(!letterClosed) createHeart(e.clientX, e.clientY);
+});
+
+function createHeart(x, y) {
+ const heart = document.createElement("div");
+ heart.className = "heart";
+ heart.innerHTML = "❤";
+ heart.style.left = x + "px";
+ heart.style.top = y + "px";
+ heart.style.color = `hsl(${Math.random()*360},80%,70%)`;
+ 
+ heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+ 
+ document.body.appendChild(heart);
+ setTimeout(() => heart.remove(), 700);
+}
+
+let touching=false;
+
+document.addEventListener("touchstart",()=>touching=true);
+document.addEventListener("touchend",()=>touching=false);
+
+document.addEventListener("touchmove",e=>{
+ if(!touching) return;
+ let t=e.touches[0];
+ const flower=document.createElement("div");
+ flower.className="flower";
+ flower.innerHTML="🌸";
+ flower.style.left=t.clientX+"px";
+ flower.style.top=t.clientY+"px";
+ document.body.appendChild(flower);
+ setTimeout(()=>flower.remove(),200);
+});
+/*
+const pool = [
+ { img: "ana1.jpg", text: "Ana - Allahın insanlığa bəxş etdiyi ən böyük möcüzədir." },
+ { img: "ana2.jpg", text: "Dünyada hər şey öz dəyərini itirə bilər, amma ana sevgisi həmişə ilk günkü kimi qalır." },
+ { img: "ana3.jpg", text: "Ana qəlbi elə bir uçurumdur ki, dibində həmişə bağışlamaq tapılır." },
+ { img: "ana4.jpg", text: "Cənnət anaların ayaqları altındadır." },
+ { img: "ana5.jpg", text: "Bir qadın ana olduğu an, dünyanın ən güclü varlığına çevrilir." },
+ { img: "ana6.jpg", text: "Mənim üçün dünya bir yana, anamın bir təbəssümü bir yana." },
+ { img: "ana7.jpg", text: "Ananın duası - övladın ən keçilməz qalxanıdır." },
+ { img: "ana8.jpg", text: "Bütün çiçəklər solsa da, ana sevgisi solmayan tək gülşəndir." },
+ { img: "ana9.jpg", text: "Ana - evin dirəyi, könlün çırağıdır." },
+ { img: "ana10.jpg", text: "Sənin qucağın mənim ən dinc limanımdır, ana." },
+ 
+ { img: "ana11.jpg", text: "Məni mən edən sənin sevgin və səbrindir." },
+ { img: "ana12.jpg", text: "Hər uğurumun arxasında sənin gizli duaların var." },
+ { img: "ana13.jpg", text: "Sənin haqqın ödənməz, amma ömrüm sənə qurban olsun." },
+ { img: "ana14.jpg", text: "Mənə həyatı sevməyi öyrədən ilk müəllimimsən." },
+ { img: "ana15.jpg", text: "Yorulmadan, usanmadan mənim üçün vuran o böyük qəlbinə qurban." },
+ { img: "ana16.jpg", text: "Sən mənim həm anam, həm də ən yaxın dostumsan." },
+ { img: "ana17.jpg", text: "Dünyanın bütün xəzinələri sənin bir 'can' deməyinə dəyməz." },
+ { img: "ana18.jpg", text: "Yaxşı ki, mənim anamsan, yaxşı ki, varsan." },
+ { img: "ana19.jpg", text: "Sənin kölgən belə məni qorumağa bəs edir." },
+ { img: "ana20.jpg", text: "Həyatın bütün çətinliklərinə sənin sevginlə sinə gərdim." },
+ 
+ { img: "ana21.jpg", text: "Ana - qarşılıqsız sevginin yeganə ünvanıdır." },
+ { img: "ana22.jpg", text: "İlk nəfəsimdə sən vardın, son nəfəsimə qədər qəlbimdə sən olacaqsan." },
+ { img: "ana23.jpg", text: "Analar övladlarının əllərini bir müddət, ürəklərini isə ömür boyu tutarlar." },
+ { img: "ana24.jpg", text: "Dünyanın ən gözəl qoxusu - ana qoxusudur." },
+ { img: "ana25.jpg", text: "Sənin baxışın günəşdən daha istidir." },
+ { img: "ana26.jpg", text: "Ana olmaq - ömrünü başqa bir cana həsr etməkdir." },
+ { img: "ana27.jpg", text: "Ən etibarlı sığınacaq ana qucağıdır." },
+ { img: "ana28.jpg", text: "Hər kəs gedər, ana qalar." },
+ { img: "ana29.jpg", text: "Ana sevgisi təbiətin ən uca qanunudur." },
+ { img: "ana30.jpg", text: "Göz yaşımı silən ilk əl, dərdimi bölən ilk ürək sənsən." },
+ 
+ { img: "ana31.jpg", text: "Anam, sən mənim həyat işığımsan." },
+ { img: "ana32.jpg", text: "Sənin duaların mənim yolumu aydınladır." },
+ { img: "ana33.jpg", text: "Dünya bir tərəfə, sən bir tərəfə." },
+ { img: "ana34.jpg", text: "Səni sevmək ibadət kimidir." },
+ { img: "ana35.jpg", text: "Qəlbinin saflığı üzünə vurub, mələk anam." },
+ { img: "ana36.jpg", text: "Sənin varlığın evimizin bərəkətidir." },
+ { img: "ana37.jpg", text: "Mənim ən böyük sərvətim sənin sağlığındır." },
+ { img: "ana38.jpg", text: "Gözlərindəki hüzur mənə bəs edir." },
+ { img: "ana39.jpg", text: "Sənin sevginlə böyümək ən böyük şansdır." },
+ { img: "ana40.jpg", text: "Heç bir musiqi sənin səsin qədər dinclik vermir." },
+ 
+ { img: "ana41.jpg", text: "Sənsiz bu dünya mənə çox dar gəlir." },
+ { img: "ana42.jpg", text: "Anam, sən mənim ən gözəl duamsan." },
+ { img: "ana43.jpg", text: "Sənə gələn hər dərd mənə gəlsin." },
+ { img: "ana44.jpg", text: "Gülüşün dünyanı rəngləyir." },
+ { img: "ana45.jpg", text: "Sənin bir baxışın min kəlməyə bərabərdir." },
+ { img: "ana46.jpg", text: "Allah səni başımızın üstündən əskik etməsin." },
+ { img: "ana47.jpg", text: "Sən mənim ən böyük qəhrəmanımsan." },
+ { img: "ana48.jpg", text: "Sənin sevgin heç bir şərt tanımır." },
+ { img: "ana49.jpg", text: "Anamın əlləri - şəfa mənbəyidir." },
+ { img: "ana50.jpg", text: "Həyatın mənası sənin adınla başlayır." },
+ 
+ { img: "ana51.jpg", text: "Sən mənim ilk eşqim, son ümidimsən." },
+ { img: "ana52.jpg", text: "Səninlə hər çətinlik asanlaşır." },
+ { img: "ana53.jpg", text: "Sənsiz keçən günüm yarımçıqdır." },
+ { img: "ana54.jpg", text: "Dünyanın ən gözəl qadını mənim anamdır." },
+ { img: "ana55.jpg", text: "Sənin səbrin mənim ən böyük dərsimdir." },
+ { img: "ana56.jpg", text: "Sən mənim həm keçmişim, həm gələcəyimsən." },
+ { img: "ana57.jpg", text: "Analar heç vaxt qocalmır, sadəcə daha çox müdrikləşir." },
+ { img: "ana58.jpg", text: "Sənin dizin mənim ən rahat yastığımdır." },
+ { img: "ana59.jpg", text: "Sənə olan sevgimi sözlərə sığdıra bilmirəm." },
+ { img: "ana60.jpg", text: "Hər zaman yanımda olduğun üçün təşəkkürlər." },
+ 
+ { img: "ana61.jpg", text: "Sən mənim qaranlıqdakı ulduzumsan." },
+ { img: "ana62.jpg", text: "Sənin sevgin məni hər şərdən qoruyur." },
+ { img: "ana63.jpg", text: "Anamın göz yaşları mənim qəlbimi yandırır." },
+ { img: "ana64.jpg", text: "Sənin xoşbəxtliyin mənim tək hədəfimdir." },
+ { img: "ana65.jpg", text: "Sən mənim mənəvi gücümsən." },
+ { img: "ana66.jpg", text: "Sənin nəsihətlərin mənim yol xəritəmdir." },
+ { img: "ana67.jpg", text: "Ana olmaq bir sənətdir, sən isə şahəsərsən." },
+ { img: "ana68.jpg", text: "Mənə dünyanı bəxş etdin, mən sənə nə verə bilərəm ki?" },
+ { img: "ana69.jpg", text: "Sənin qoxun mənə cənnəti xatırladır." },
+ { img: "ana70.jpg", text: "Anamın varlığı ən böyük arxadır." },
+ 
+ { img: "ana71.jpg", text: "Sən mənim ruhumun aynasısan." },
+ { img: "ana72.jpg", text: "Hər uşaq bir ana tərəfindən böyüdülür, amma mən bir mələk tərəfindən." },
+ { img: "ana73.jpg", text: "Sənin nəfəsin evimizin istiliyidir." },
+ { img: "ana74.jpg", text: "Səni sevmək ruhumu təzələyir." },
+ { img: "ana75.jpg", text: "Sənin ağ saçlarının hər teli mənim üçün müqəddəsdir." },
+ { img: "ana76.jpg", text: "Dünyanın ən səmimi sevgisi ana sevgisidir." },
+ { img: "ana77.jpg", text: "Sən mənim həyat fəlsəfəmsən." },
+ { img: "ana78.jpg", text: "Anam, sən mənim ilk və tək sığınacağımsan." },
+ { img: "ana79.jpg", text: "Sənin gözlərindəki sevgi mənə həyat verir." },
+ { img: "ana80.jpg", text: "Sən olmasan, mən heç kiməm." },
+ 
+ { img: "ana81.jpg", text: "Sənin mehribanlığın dünyanı xilas edə bilər." },
+ { img: "ana82.jpg", text: "Sənin haqqını heç bir dünya malı ödəyə bilməz." },
+ { img: "ana83.jpg", text: "Sən mənim dualarımın cavabısan." },
+ { img: "ana84.jpg", text: "Anamın əlləri həmişə isti, ürəyi həmişə yumşaqdır." },
+ { img: "ana85.jpg", text: "Sən mənim bitməyən enerjim və ilhamımsan." },
+ { img: "ana86.jpg", text: "Sənin təbəssümün mənim ən böyük mükafatımdır." },
+ { img: "ana87.jpg", text: "Mən sənə baxanda əsl insanlığı görürəm." },
+ { img: "ana88.jpg", text: "Sənin qayğın məni hər gün daha da gücləndirir." },
+ { img: "ana89.jpg", text: "Sən mənim həm köküm, həm də budaqlarımsan." },
+ { img: "ana90.jpg", text: "Anam - mənim ömür boyu bitməyən dastanım." },
+ 
+ { img: "ana91.jpg", text: "Sənin sevgin hər kəsdən fərqlidir - təmənnasız və sonsuz." },
+ { img: "ana92.jpg", text: "Sənin qəlbin dünyanın ən böyük sarayıdır." },
+ { img: "ana93.jpg", text: "Sən mənim həyatımdakı ən parlaq rəngsən." },
+ { img: "ana94.jpg", text: "Anam, sən mənim yer üzündəki mələyimsən." },
+ { img: "ana95.jpg", text: "Sənin dizinin dibində olan hüzur heç yerdə yoxdur." },
+ { img: "ana96.jpg", text: "Sən mənim üçün zamanı dayandıran tək varlıqsan." },
+ { img: "ana97.jpg", text: "Sənin xeyir-duan olmadan heç bir işim rast getməz." },
+ { img: "ana98.jpg", text: "Sən mənim ilk sözüm, son nəfəsimsən." },
+ { img: "ana99.jpg", text: "Səni sevmək üçün minlərlə səbəbim var, amma ən əsası 'Anamsan'." },
+ { img: "ana100.jpg", text: "Allah səni mənim üçün, məni də sənin üçün qorusun!" } 
+ ]; */
+ const pool = [
+ { img: "ana1.jpg", text: "დედა – ღმერთის მიერ კაცობრიობისთვის ბოძებული უდიდესი სასწაულია." },
+ { img: "ana2.jpg", text: "მსოფლიოში ყველაფერი შეიძლება დაკარგოს ღირებულება, მაგრამ დედის სიყვარული ყოველთვის ისეთივე რჩება, როგორიც პირველ დღეს იყო." },
+ { img: "ana3.jpg", text: "დედის გული ისეთი სიღრმეა, რომლის ფსკერზე ყოველთვის პატიება იპოვება." },
+ { img: "ana4.jpg", text: "სამოთხე დედების ფეხქვეშაა." },
+ { img: "ana5.jpg", text: "ქალი, როცა დედა ხდება, სამყაროს ყველაზე ძლიერ არსებად იქცევა." },
+ { img: "ana6.jpg", text: "ჩემთვის სამყარო ერთ მხარესაა, დედის ერთი ღიმილი – მეორე მხარეს." },
+ { img: "ana7.jpg", text: "დედის ლოცვა – შვილის ყველაზე ძლიერი ფარია." },
+ { img: "ana8.jpg", text: "ყველა ყვავილი რომც გახმეს, დედის სიყვარული არასოდეს ჭკნება." },
+ { img: "ana9.jpg", text: "დედა – სახლის საყრდენი და გულის სინათლეა." },
+ { img: "ana10.jpg", text: "შენი ჩახუტება ჩემი ყველაზე მშვიდი ნავსაყუდელია, დედა." },
+ 
+ { img: "ana11.jpg", text: "მე ის ვარ, ვინც შენი სიყვარულისა და მოთმინების წყალობით გავხდი." },
+ { img: "ana12.jpg", text: "ყოველი ჩემი წარმატების უკან შენი ჩუმი ლოცვებია." },
+ { img: "ana13.jpg", text: "შენი ღვაწლი შეუფასებელია, ჩემი სიცოცხლე შენ გეძღვნება." },
+ { img: "ana14.jpg", text: "შენ ხარ ჩემი პირველი მასწავლებელი, რომელმაც ცხოვრება შემაყვარა." },
+ { img: "ana15.jpg", text: "შენს დიდ გულს, რომელიც არასოდეს იღლება ჩემთვის, ვუძღვნი ყველაფერს." },
+ { img: "ana16.jpg", text: "შენ ხარ ჩემი დედაც და ყველაზე ახლო მეგობარიც." },
+ { img: "ana17.jpg", text: "მსოფლიოს ყველა სიმდიდრე არ ღირს შენი ერთი სიტყვა 'შვილო'." },
+ { img: "ana18.jpg", text: "კარგია, რომ ჩემი დედა ხარ, კარგია, რომ არსებობ." },
+ { img: "ana19.jpg", text: "შენი ჩრდილიც კი საკმარისია, რომ დამიცვას." },
+ { img: "ana20.jpg", text: "ცხოვრების ყველა სირთულეს შენი სიყვარულით გავუმკლავდი." },
+ 
+ { img: "ana21.jpg", text: "დედა – უანგარო სიყვარულის ერთადერთი მისამართია." },
+ { img: "ana22.jpg", text: "პირველ სუნთქვაში შენ იყავი, ბოლო სუნთქვამდე გულში იქნები." },
+ { img: "ana23.jpg", text: "დედები შვილების ხელებს ცოტა ხნით იჭერენ, გულებს კი – მთელი ცხოვრება." },
+ { img: "ana24.jpg", text: "მსოფლიოს ყველაზე ლამაზი სურნელი – დედის სურნელია." },
+ { img: "ana25.jpg", text: "შენი მზერა მზეზე თბილია." },
+ { img: "ana26.jpg", text: "დედობა ნიშნავს საკუთარი სიცოცხლის სხვასთვის მიძღვნას." },
+ { img: "ana27.jpg", text: "ყველაზე სანდო თავშესაფარი დედის ჩახუტებაა." },
+ { img: "ana28.jpg", text: "ყველა შეიძლება წავიდეს, დედა რჩება." },
+ { img: "ana29.jpg", text: "დედის სიყვარული ბუნების უმაღლესი კანონია." },
+ { img: "ana30.jpg", text: "ჩემს ცრემლებს რომ წმენდს პირველი ხელი და ტკივილს იზიარებს პირველი გული – შენ ხარ." },
+ 
+ { img: "ana31.jpg", text: "დედა, შენ ჩემი ცხოვრების ნათელი ხარ." },
+ { img: "ana32.jpg", text: "შენი ლოცვები ჩემს გზას ანათებს." },
+ { img: "ana33.jpg", text: "სამყარო ერთ მხარეს, შენ – მეორე მხარეს." },
+ { img: "ana34.jpg", text: "შენი სიყვარული ლოცვას ჰგავს." },
+ { img: "ana35.jpg", text: "შენი გულის სიწმინდე სახეზე გიბრწყინავს, ჩემო ანგელოზო დედა." },
+ { img: "ana36.jpg", text: "შენი არსებობა ჩვენი სახლის კურთხევაა." },
+ { img: "ana37.jpg", text: "ჩემი უდიდესი სიმდიდრე შენი ჯანმრთელობაა." },
+ { img: "ana38.jpg", text: "შენს თვალებში სიმშვიდე მყოფნის." },
+ { img: "ana39.jpg", text: "შენი სიყვარულით გაზრდა ჩემი უდიდესი ბედნიერებაა." },
+ { img: "ana40.jpg", text: "არც ერთი მუსიკა არ მაძლევს ისეთ სიმშვიდეს, როგორც შენი ხმა." },
+ 
+ { img: "ana41.jpg", text: "უშენოდ ეს სამყარო ძალიან ვიწრო მეჩვენება." },
+ { img: "ana42.jpg", text: "დედა, შენ ჩემი ყველაზე ლამაზი ლოცვა ხარ." },
+ { img: "ana43.jpg", text: "შენსკენ მომავალი ყველა ტკივილი მე მომხვდეს." },
+ { img: "ana44.jpg", text: "შენი ღიმილი სამყაროს აფერადებს." },
+ { img: "ana45.jpg", text: "შენი ერთი მზერა ათას სიტყვას უდრის." },
+ { img: "ana46.jpg", text: "ღმერთმა შენ ჩვენი თავებიდან არ მოგვაკლოს." },
+ { img: "ana47.jpg", text: "შენ ჩემი ყველაზე დიდი გმირი ხარ." },
+ { img: "ana48.jpg", text: "შენი სიყვარული არანაირ პირობას არ ცნობს." },
+ { img: "ana49.jpg", text: "დედის ხელები – განკურნების წყაროა." },
+ { img: "ana50.jpg", text: "ცხოვრების აზრი შენი სახელით იწყება." },
+ 
+ { img: "ana51.jpg", text: "შენ ჩემი პირველი სიყვარული და ბოლო იმედი ხარ." },
+ { img: "ana52.jpg", text: "შენთან ერთად ყველა სირთულე მარტივდება." },
+ { img: "ana53.jpg", text: "უშენოდ გატარებული დღე არასრულია." },
+ { img: "ana54.jpg", text: "მსოფლიოს ყველაზე ლამაზი ქალი ჩემი დედაა." },
+ { img: "ana55.jpg", text: "შენი მოთმინება ჩემი ყველაზე დიდი გაკვეთილია." },
+ { img: "ana56.jpg", text: "შენ ჩემი წარსულიც ხარ და მომავალიც." },
+ { img: "ana57.jpg", text: "დედები არ ბერდებიან, ისინი უფრო ბრძენები ხდებიან." },
+ { img: "ana58.jpg", text: "შენი კალთა ჩემი ყველაზე კომფორტული ბალიშია." },
+ { img: "ana59.jpg", text: "შენ მიმართ ჩემი სიყვარული სიტყვებში ვერ ეტევა." },
+ { img: "ana60.jpg", text: "მადლობა, რომ ყოველთვის ჩემს გვერდით ხარ." },
+ 
+ { img: "ana61.jpg", text: "შენ ჩემი ვარსკვლავი ხარ სიბნელეში." },
+ { img: "ana62.jpg", text: "შენი სიყვარული ყოველგვარი ბოროტებისგან მიცავს." },
+ { img: "ana63.jpg", text: "დედის ცრემლები ჩემს გულს წვავს." },
+ { img: "ana64.jpg", text: "შენი ბედნიერება ჩემი ერთადერთი მიზანია." },
+ { img: "ana65.jpg", text: "შენ ჩემი სულიერი ძალა ხარ." },
+ { img: "ana66.jpg", text: "შენი რჩევები ჩემი გზის რუკაა." },
+ { img: "ana67.jpg", text: "დედობა ხელოვნებაა, შენ კი ნამდვილი შედევრი ხარ." },
+ { img: "ana68.jpg", text: "შენ მე სამყარო მაჩუქე, მე კი რა შემიძლია მოგცე?" },
+ { img: "ana69.jpg", text: "შენი სურნელი სამოთხეს მაგონებს." },
+ { img: "ana70.jpg", text: "დედის არსებობა ყველაზე დიდი საყრდენია." },
+ 
+ { img: "ana71.jpg", text: "შენ ჩემი სულის სარკე ხარ." },
+ { img: "ana72.jpg", text: "ყველა ბავშვი დედის მიერ იზრდება, მე კი ანგელოზის მიერ." },
+ { img: "ana73.jpg", text: "შენი სუნთქვა ჩვენი სახლის სითბოა." },
+ { img: "ana74.jpg", text: "შენი სიყვარული ჩემს სულს აახალგაზრდავებს." },
+ { img: "ana75.jpg", text: "შენი თეთრი თმის ყოველი ღერი ჩემთვის წმინდაა." },
+ { img: "ana76.jpg", text: "მსოფლიოს ყველაზე გულწრფელი სიყვარული დედის სიყვარულია." },
+ { img: "ana77.jpg", text: "შენ ჩემი ცხოვრების ფილოსოფია ხარ." },
+ { img: "ana78.jpg", text: "დედა, შენ ჩემი პირველი და ერთადერთი თავშესაფარი ხარ." },
+ { img: "ana79.jpg", text: "შენს თვალებში სიყვარული სიცოცხლეს მაძლევს." },
+ { img: "ana80.jpg", text: "უშენოდ მე არავინ ვარ." },
+ 
+ { img: "ana81.jpg", text: "შენი სიკეთე მთელ სამყაროს გადაარჩენდა." },
+ { img: "ana82.jpg", text: "შენი ღვაწლი ვერანაირი ქონებით ვერ ანაზღაურდება." },
+ { img: "ana83.jpg", text: "შენ ჩემი ლოცვების პასუხი ხარ." },
+ { img: "ana84.jpg", text: "დედის ხელები ყოველთვის თბილია, გული – ყოველთვის რბილი." },
+ { img: "ana85.jpg", text: "შენ ჩემი უსასრულო ენერგია და შთაგონება ხარ." },
+ { img: "ana86.jpg", text: "შენი ღიმილი ჩემი ყველაზე დიდი ჯილდოა." },
+ { img: "ana87.jpg", text: "შენში ნამდვილ ადამიანობას ვხედავ." },
+ { img: "ana88.jpg", text: "შენი ზრუნვა ყოველდღე მაძლიერებს." },
+ { img: "ana89.jpg", text: "შენ ჩემი ფესვიც ხარ და ტოტებიც." },
+ { img: "ana90.jpg", text: "დედა – ჩემი ცხოვრების უსასრულო ამბავია." },
+ 
+ { img: "ana91.jpg", text: "შენი სიყვარული განსხვავებულია – უანგარო და უსასრულო." },
+ { img: "ana92.jpg", text: "შენი გული მსოფლიოს ყველაზე დიდი სასახლეა." },
+ { img: "ana93.jpg", text: "შენ ჩემი ცხოვრების ყველაზე ნათელი ფერი ხარ." },
+ { img: "ana94.jpg", text: "დედა, შენ ჩემი მიწიერი ანგელოზი ხარ." },
+ { img: "ana95.jpg", text: "შენი კალთის სიმშვიდეს ვერაფერი შეედრება." },
+ { img: "ana96.jpg", text: "შენ ერთადერთი ხარ, ვინც დროს აჩერებს ჩემთვის." },
+ { img: "ana100.jpg", text: "ღმერთმა დაგიცვას ჩემთვის და მე – შენთვის!" }
+];
+
+function getRandomSix(){
+ let shuffled=[...pool].sort(()=>0.5-Math.random());
+ return shuffled.slice(0,6);
+} 
+
+const letter=document.getElementById("letter");
+const diplomas=document.getElementById("diplomas");
+const cards=document.querySelectorAll(".card");
+
+letter.onclick=()=>{
+ fillDiplomas();
+ diplomas.style.display="flex";
+ letter.style.display="none";
+}
+
+function fillDiplomas(){
+ let selected=getRandomSix();
+ cards.forEach((card,i)=>{
+   card.querySelector("img").src=selected[i].img;
+   card.querySelector(".text").innerText=selected[i].text;
+ });
+}
+
+let letterClosed=false;
+
+document.getElementById("closeBtn").onclick=()=>{
+ diplomas.style.display="none";
+ letterClosed=true;
+}
+/*
+const words=[
+ "Səni sevirəm",
+ "Dünyam",
+ "Həyatım",
+ "Canım ana",
+ "Mənim qəhrəmanım",
+ "Ən gözəl insan",
+ "Həmişə yanımdasan"
+];*/
+const words = [
+ "გილოცავთ დედების დღეს",
+ "გილოცავთ დედის დღეს",
+ "დედებო, გილოცავთ დღესასწაულს",
+ "ყველა დედას ბედნიერ დედების დღეს ვუსურვებ",
+ "მადლობა ყველა დედას სიყვარულისთვის",
+ "დედებო, თქვენ სამყაროს ანათებთ",
+ "გისურვებთ სითბოს და სიხარულს"
+];
+
+document.addEventListener("click",e=>{
+ if(letterClosed){
+   const w=document.createElement("div");
+   w.className="popupWord";
+   w.innerText=words[Math.floor(Math.random()*words.length)];
+   w.style.left=e.clientX+"px";
+   w.style.top=e.clientY+"px";
+   document.body.appendChild(w);
+   setTimeout(()=>w.remove(),1000);
+ }
+});
+
+</script>
+
+</body>
+</html>
